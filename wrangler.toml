@@ -1,0 +1,13 @@
+name = "homelab-vigia"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Crie com: npx wrangler kv namespace create ESTADO  e cole o id abaixo.
+[[kv_namespaces]]
+binding = "ESTADO"
+id = "COLE_O_ID_AQUI"
+
+# Segredo (não vai para o repositório): npx wrangler secret put ALVO_URL
