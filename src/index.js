@@ -36,7 +36,8 @@ export default {
   scheduled(_ev, env, ctx) { ctx.waitUntil(varrer(env)); },
   async fetch(req, env) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return new Response(null, { status: 405 });
-    const e = (await env.ESTADO.get('estado', 'json')) || { status: 'unknown', since: null };
+    // Sem o endereço não há sonda: o último estado guardado seria repetido para sempre, como se fosse de agora.
+    const e = (env.ALVO_URL && await env.ESTADO.get('estado', 'json')) || { status: 'unknown', since: null };
     return Response.json({ name: 'Homelab', status: e.status, since: e.since }, {
       headers: { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=60' },
     });
