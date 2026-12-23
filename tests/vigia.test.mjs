@@ -34,3 +34,7 @@ test('GET / segue o contrato, com CORS, e não vaza endereço', async () => {
   assert.equal(res.headers.get('access-control-allow-origin'), '*');
   assert.ok(!txt.includes('segredo'));
 });
+test('sem ALVO_URL responde unknown, não o último estado guardado', async () => {
+  const env = { ESTADO: { get: async () => ({ status: 'up', since: 't', falhas: 0 }) } };
+  assert.deepEqual(await (await worker.fetch(new Request('https://v/'), env)).json(), { name: 'Homelab', status: 'unknown', since: null });
+});

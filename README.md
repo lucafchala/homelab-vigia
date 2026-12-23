@@ -2,7 +2,7 @@
 
 Worker com cron de 5 min que sonda o Homelab e responde, publicamente, o contrato lido pelo
 status.lucafchala.com: `GET /` → `{ name: "Homelab", status: "up"|"down"|"unknown", since }`
-(CORS aberto, cache de 60 s). `down` só depois de 3 falhas seguidas; sem leitura ainda, `unknown`.
+(CORS aberto, cache de 60 s). `down` só depois de 3 falhas seguidas; sem leitura ainda, ou sem o segredo `ALVO_URL`, `unknown`.
 
 - O endereço sondado é o segredo `ALVO_URL` — nunca no repositório nem na resposta.
 - Escreve no KV só quando o estado muda (em regime, zero escritas).
