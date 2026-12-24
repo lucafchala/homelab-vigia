@@ -5,9 +5,10 @@ compatibility_date = "2026-12-01"
 [triggers]
 crons = ["*/5 * * * *"]
 
-# Crie com: npx wrangler kv namespace create ESTADO  e cole o id abaixo.
+# O KV que o Worker já usa. O id não é segredo: sem a conta, não abre nada.
+# Em outra conta: npx wrangler kv namespace create ESTADO, e troque o id.
 [[kv_namespaces]]
 binding = "ESTADO"
-id = "COLE_O_ID_AQUI"
+id = "4170d2eacb174f4783f8d4aec1904070"
 
 # Segredo (não vai para o repositório): npx wrangler secret put ALVO_URL
